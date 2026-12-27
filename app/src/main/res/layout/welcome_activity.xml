@@ -20,14 +20,17 @@
             android:layout_height="0dp"
             android:layout_weight="2" />
 
-        <com.google.android.setupdesign.view.SudLottieAnimationView
+        <ImageView
             android:id="@+id/brand_logo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="144dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="144dp"
             android:adjustViewBounds="true"
-            app:lottie_autoPlay="true"
-            app:lottie_loop="true"
-            app:lottie_rawRes="@raw/lottie_welcome" />
+            android:padding="12dp"
+            android:background="@drawable/arcvelle_brand_surface"
+            android:src="@drawable/arcvelle_logo"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
 
         <Space
             android:layout_width="match_parent"
@@ -48,6 +51,7 @@
                 style="@style/WelcomeTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:breakStrategy="balanced"
                 android:hyphenationFrequency="none" />
         </LinearLayout>
 
@@ -79,6 +83,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/start"
+                android:fontFamily="sans-serif-medium"
                 style="?attr/materialButtonStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -88,6 +93,9 @@
                 android:minHeight="@dimen/welcome_footer_button_size"
                 android:text="@string/start"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textAllCaps="false"
+                android:paddingHorizontal="16dp"
+                app:cornerRadius="@dimen/welcome_footer_button_radius"
                 app:icon="@drawable/ic_arrow_forward"
                 app:iconGravity="textStart"
                 app:iconPadding="@dimen/welcome_start_button_icon_padding"

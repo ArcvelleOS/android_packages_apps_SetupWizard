@@ -39,11 +39,11 @@ val resolveProductRes by
 tasks.named("preBuild") { dependsOn(resolveProductRes) }
 
 android {
-    namespace = "org.lineageos.setupwizard"
+    namespace = "org.arcvelle.setupwizard"
     compileSdk { version = release(37) }
 
     defaultConfig {
-        applicationId = "org.lineageos.setupwizard"
+        applicationId = "org.arcvelle.setupwizard"
         minSdk = 31
         targetSdk = 35
         versionCode = 20200
