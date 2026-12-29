@@ -20,6 +20,8 @@ import org.arcvelle.setupwizard.EXTRA_RESULT_CODE
 import org.arcvelle.setupwizard.EXTRA_SCRIPT_URI
 import org.arcvelle.setupwizard.EXTRA_WIZARD_BUNDLE
 import org.arcvelle.setupwizard.LOGV
+import org.arcvelle.setupwizard.SetupWizardApp
+import org.arcvelle.setupwizard.backup.BackupDefaults
 import org.arcvelle.setupwizard.util.SetupWizardUtils
 
 class WizardManager : Activity() {
@@ -206,6 +208,10 @@ class WizardManager : Activity() {
 
         private fun isIntentAvailable(context: Context, intent: Intent?): Boolean {
             if (intent == null) return false
+            if (intent.action == "org.arcvelle.setupwizard.CHOOSE_BACKUP_PROVIDER") {
+                val app = context.applicationContext as? SetupWizardApp ?: return false
+                if (!BackupDefaults.canChoose(app)) return false
+            }
             return context.packageManager
                 .queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
                 .isNotEmpty()

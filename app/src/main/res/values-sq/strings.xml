@@ -39,9 +39,6 @@
     <string name="date_format_year">Viti</string>
     <string name="setup_time_zone">Zona kohore</string>
     <string name="setup_24_hour_format">Përdor formatin 24-orësh</string>
-    <string name="intro_restore_title">Rikthe aplikacionet dhe të dhënat</string>
-    <string name="intro_restore_subtitle">Nëse keni një kopje rezervë Seedvault nga <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> ose ndonjë OS tjetër, mund ta rivendosni këtu.</string>
-    <string name="intro_restore_button">Rimerr nga kopja rezervë</string>
     <string name="setup_location">Shërbimet e vendndodhjes</string>
     <string name="location_access_title">Përdor vendndodhjen</string>
     <string name="location_access_summary"><b> Lejo programe që kanë kërkuar lejen tënde</b> të përdorin informacionin mbi vendndodhjen tuaj. Kjo mund të përfshijë vendndodhjen tuaj aktuale dhe vendodhje tuajat të mëparshme.</string>

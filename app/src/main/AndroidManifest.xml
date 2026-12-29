@@ -14,9 +14,11 @@
         <package android:name="com.google.android.setupwizard" />
         <package android:name="com.google.android.tungsten.setupwraith" />
         <package android:name="org.arcvelle.updater" />
+        <package android:name="com.android.appdatabackup" />
     </queries>
 
     <uses-permission android:name="android.permission.CHANGE_CONFIGURATION" />
+    <uses-permission android:name="android.permission.BACKUP" />
     <uses-permission android:name="android.permission.STATUS_BAR" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
@@ -34,7 +36,6 @@
     <uses-permission android:name="android.permission.MANAGE_USERS" />
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
-    <uses-permission android:name="android.permission.BACKUP" />
     <uses-permission android:name="android.permission.NETWORK_SETTINGS" />
     <uses-permission android:name="org.arcvelle.setupwizard.permission.FINISH_SETUP" />
 
@@ -56,6 +57,8 @@
         android:theme="@style/Theme.Setup"
         android:uiOptions="none"
         android:taskAffinity="com.android.wizard"
+        android:allowBackup="false"
+        android:supportsRtl="true"
         android:name=".SetupWizardApp">
 
         <activity
@@ -208,7 +211,7 @@
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
             android:immersive="true"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.arcvelle.setupwizard.ARCVELLE_RECOVERY_UPDATE" />
@@ -220,7 +223,7 @@
             android:name=".system.DeviceSpecificActivity"
             android:label="@string/activity_label_empty"
             android:immersive="true"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.arcvelle.setupwizard.DEVICE_SPECIFIC" />
@@ -234,7 +237,7 @@
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
             android:immersive="true"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.arcvelle.setupwizard.NAVIGATION_SETTINGS" />
@@ -269,14 +272,29 @@
         </activity>
 
         <activity
-            android:name=".backup.RestoreIntroActivity"
+            android:name=".backup.BackupProviderActivity"
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
             android:immersive="true"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.arcvelle.setupwizard.CHOOSE_BACKUP_PROVIDER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- The system wizard can request this single step before it exits. -->
+        <activity
+            android:name=".backup.GoogleBackupProviderActivity"
+            android:label="@string/activity_label_empty"
+            android:configChanges="mcc|mnc"
+            android:immersive="true"
+            android:permission="android.permission.NETWORK_SETUP_WIZARD"
             android:exported="true"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
-                <action android:name="org.arcvelle.setupwizard.ARCVELLE_RESTORE_BACKUP" />
+                <action android:name="com.android.setupwizard.OEM_POST_SETUP" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -286,7 +304,7 @@
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
             android:immersive="true"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.arcvelle.setupwizard.THEME_SETTINGS" />
@@ -299,7 +317,7 @@
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
             android:immersive="true"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.arcvelle.setupwizard.ARCVELLE_SETUP_COMPLETE" />
@@ -307,15 +325,5 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-
-        <receiver
-            android:name=".receiver.PartnerReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.android.setupwizard.action.PARTNER_CUSTOMIZATION" />
-                <action android:name="com.google.android.tvsetup.action.PARTNER_CUSTOMIZATION" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

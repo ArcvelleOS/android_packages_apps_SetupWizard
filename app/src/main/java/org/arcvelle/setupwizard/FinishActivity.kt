@@ -14,6 +14,7 @@ import android.content.res.Resources
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.util.TypedValue
 import android.view.KeyEvent
@@ -21,6 +22,7 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
+import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL_OVERLAY
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.ImageView
@@ -29,6 +31,7 @@ import androidx.annotation.DimenRes
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import com.google.android.setupcompat.util.SystemBarHelper
 import kotlin.math.min
 import org.arcvelle.setupwizard.base.BaseSetupWizardActivity
@@ -96,6 +99,7 @@ class FinishActivity : BaseSetupWizardActivity() {
         brandLogo.scaleX = logoStartScale
         brandLogo.scaleY = logoStartScale
 
+        brandLogo.clipToOutline = true
         applyHomeAffordance()
 
         // Ensure the main layout (not including the background view) does not get obscured by bars.
@@ -122,6 +126,14 @@ class FinishActivity : BaseSetupWizardActivity() {
     }
 
     private fun applyHomeAffordance() {
+        ViewCompat.replaceAccessibilityAction(
+            swipeHintText,
+            AccessibilityActionCompat.ACTION_CLICK,
+            getString(R.string.finish),
+        ) { _, _ ->
+            if (finishState == FinishState.NONE) commitReveal()
+            true
+        }
         if (usesGestureNavigation()) {
             return
         }
@@ -155,7 +167,9 @@ class FinishActivity : BaseSetupWizardActivity() {
         if (SetupWizardUtils.hasLeanback(this)) {
             return false
         }
-        val selected = SetupWizardApp.settingsBundle.getString(NAVIGATION_OPTION_KEY) ?: return true
+        val selected = SetupWizardApp.settingsBundle.getString(NAVIGATION_OPTION_KEY)
+            ?: return Settings.Secure.getInt(contentResolver, Settings.Secure.NAVIGATION_MODE, 0) ==
+                NAV_BAR_MODE_GESTURAL
         return selected == NAV_BAR_MODE_GESTURAL_OVERLAY
     }
 
@@ -235,7 +249,9 @@ class FinishActivity : BaseSetupWizardActivity() {
                 val flungUp = -(tracker?.yVelocity ?: 0f) > SWIPE_MIN_VELOCITY
                 tracker?.recycle()
                 velocityTracker = null
-                if (revealProgress >= COMMIT_FRACTION || flungUp) {
+                if (event.actionMasked == MotionEvent.ACTION_UP &&
+                    (revealProgress >= COMMIT_FRACTION || flungUp)
+                ) {
                     commitReveal()
                 } else {
                     springBack()

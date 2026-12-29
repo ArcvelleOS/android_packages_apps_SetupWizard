@@ -56,7 +56,8 @@
                     android:layout_height="wrap_content"
                     android:breakStrategy="balanced"
                     android:hyphenationFrequency="none"
-                    android:includeFontPadding="false"
+                    android:gravity="start"
+                    android:layout_marginTop="12dp"
                     android:paddingBottom="0dp" />
             </LinearLayout>
 
@@ -85,12 +86,13 @@
                 android:minWidth="@dimen/welcome_wide_start_button_min_width"
                 android:minHeight="@dimen/welcome_footer_button_size"
                 android:text="@string/start"
+                android:singleLine="false"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
                 android:textAllCaps="false"
                 android:paddingHorizontal="16dp"
                 app:cornerRadius="@dimen/welcome_footer_button_radius"
                 app:icon="@drawable/ic_arrow_forward"
-                app:iconGravity="textStart"
+                app:iconGravity="textEnd"
                 app:iconPadding="@dimen/welcome_start_button_icon_padding"
                 app:iconSize="@dimen/welcome_start_button_icon_size" />
         </LinearLayout>

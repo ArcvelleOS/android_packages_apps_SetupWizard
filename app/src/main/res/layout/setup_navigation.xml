@@ -14,19 +14,21 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="@dimen/base_margin_top"
+        android:paddingBottom="16dp"
         android:orientation="vertical">
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/preview_margin_top"
-            android:background="@drawable/setup_item_card_background"
+            android:background="@drawable/arcvelle_preview_surface"
             android:paddingStart="@dimen/preview_card_padding"
             android:paddingTop="@dimen/preview_card_padding"
             android:paddingEnd="@dimen/preview_card_padding">
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/navigation_illustration"
+                android:importantForAccessibility="no"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
@@ -52,7 +54,10 @@
                 android:id="@+id/mode_gesture"
                 style="@style/Widget.Material3Expressive.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/connected_button_height"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/connected_button_height"
+                android:paddingHorizontal="12dp"
+                android:textAllCaps="false"
                 android:layout_weight="1"
                 android:text="@string/gesture_navigation_short" />
 
@@ -60,7 +65,10 @@
                 android:id="@+id/mode_sw_keys"
                 style="@style/Widget.Material3Expressive.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/connected_button_height"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/connected_button_height"
+                android:paddingHorizontal="12dp"
+                android:textAllCaps="false"
                 android:layout_weight="1"
                 android:text="@string/navbar_navigation_short" />
 
@@ -72,6 +80,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/control_card_margin_top"
             android:background="@drawable/setup_item_card_background"
+            android:clipToOutline="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="64dp"
             android:baselineAligned="false"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -85,6 +96,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:layout_marginEnd="12dp"
                 android:labelFor="@+id/hide_navigation_hint"
                 android:text="@string/hide_gesture_hint" />
 

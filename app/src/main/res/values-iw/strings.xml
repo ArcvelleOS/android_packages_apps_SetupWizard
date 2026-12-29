@@ -42,9 +42,6 @@
     <string name="date_format_year">שנה</string>
     <string name="setup_time_zone">אזור זמן</string>
     <string name="setup_24_hour_format">שימוש בתבנית 24 שעות</string>
-    <string name="intro_restore_title">שחזור יישומים ונתונים</string>
-    <string name="intro_restore_subtitle">אם יש לך גיבוי של Seedvault מ-<xliff:g id="name" example="ArcvelleOS">%s</xliff:g> או מכל מערכת הפעלה אחרת, ניתן לשחזר אותו כאן.</string>
-    <string name="intro_restore_button">שחזור מגיבוי</string>
     <string name="setup_location">שירותי מיקום</string>
     <string name="location_summary">בחירת אופן ניהול המיקום במכשיר</string>
     <string name="location_access_title">שימוש במיקום</string>

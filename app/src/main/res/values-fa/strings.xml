@@ -42,9 +42,6 @@
     <string name="date_format_year">سال</string>
     <string name="setup_time_zone">منطقهٔ زمانی</string>
     <string name="setup_24_hour_format">استفاده از قالب ۲۴ ساعته</string>
-    <string name="intro_restore_title">برنامه ها و داده ها را بازیابی کنید</string>
-    <string name="intro_restore_subtitle">اگر نسخه پشتیبان Seedvault از <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> یا هر سیستم‌عامل دیگری دارید، می‌توانید آن را در اینجا بازیابی کنید.</string>
-    <string name="intro_restore_button">بازیابی از پشتیبان‌گیری</string>
     <string name="setup_location">خدمات مکان</string>
     <string name="location_summary">نحوه مدیریت موقعیت مکانی توسط دستگاه خود را انتخاب کنید</string>
     <string name="location_access_title">استفاده از مکان</string>

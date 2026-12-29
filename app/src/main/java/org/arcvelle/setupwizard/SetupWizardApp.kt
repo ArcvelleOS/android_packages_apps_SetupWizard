@@ -18,7 +18,6 @@ import org.arcvelle.setupwizard.util.SetupWizardUtils
 
 val LOGV: Boolean = Log.isLoggable(SetupWizardApp.TAG, Log.VERBOSE)
 
-const val ACTION_RESTORE_FROM_BACKUP = "com.stevesoltys.seedvault.RESTORE_BACKUP"
 const val ACTION_EMERGENCY_DIAL = "com.android.phone.EmergencyDialer.DIAL"
 const val ACTION_LOAD = "com.android.wizard.LOAD"
 
@@ -56,11 +55,17 @@ class SetupWizardApp : Application() {
             Log.v(TAG, "onCreate()")
         }
         handler.postDelayed(radioTimeoutRunnable, RADIO_READY_TIMEOUT.toLong())
-        if (SetupWizardUtils.googleWizard(this) != null) {
-            if (SetupWizardUtils.isOwner()) {
-                Settings.Global.putInt(contentResolver, Settings.Global.ASSISTED_GPS_ENABLED, 1)
-            }
-        } else {
+        if (shouldSetUp() && SetupWizardUtils.googleWizard(this) == null) {
+            startLocalSetup()
+        }
+    }
+
+    fun shouldSetUp(): Boolean =
+        SystemProperties.get("ro.aospa.build.flavor") == "vanilla" &&
+            Settings.Secure.getInt(contentResolver, Settings.Secure.USER_SETUP_COMPLETE, 0) == 0
+
+    fun startLocalSetup() {
+        if (statusBarManager == null) {
             statusBarManager = SetupWizardUtils.disableStatusBar(this)
         }
     }

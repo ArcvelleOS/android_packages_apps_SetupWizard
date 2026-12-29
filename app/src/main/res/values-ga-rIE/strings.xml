@@ -42,9 +42,6 @@
     <string name="date_format_year">Bliain</string>
     <string name="setup_time_zone">Crios ama</string>
     <string name="setup_24_hour_format">Úsáid formáid 24 uair an chloig</string>
-    <string name="intro_restore_title">Athchóirigh aipeanna agus sonraí</string>
-    <string name="intro_restore_subtitle">Má tá cúltaca Seedvault agat ó <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> nó ó aon OS eile, is féidir leat é a aischur anseo.</string>
-    <string name="intro_restore_button">Athchóirigh ó chúltaca</string>
     <string name="setup_location">Seirbhísí suímh</string>
     <string name="location_summary">Roghnaigh conas a bhainistíonn do ghléas a shuíomh</string>
     <string name="location_access_title">Úsáid an suíomh</string>

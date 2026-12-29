@@ -42,9 +42,6 @@
     <string name="date_format_year">ساڵ</string>
     <string name="setup_time_zone">ناوچەی کات</string>
     <string name="setup_24_hour_format">بەکارهێنانی شێوازی 24 کاتژمێری</string>
-    <string name="intro_restore_title">گەڕاندنەوەی بەرنامە و داتاکان</string>
-    <string name="intro_restore_subtitle">ئەگەر باکبەرنامەی Seedvaultـت هەیە لە <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> یان هەر سیستمێکی تر، دەتوانیت لێرەدا بیگەڕێنیتەوە.</string>
-    <string name="intro_restore_button">گەڕاندنەوە لە Backup</string>
     <string name="setup_location">خزمەتگوزارییەکانی شوێن</string>
     <string name="location_summary">هەڵبژێرە چۆن ئامێرەکەت شوێنەکەی بەڕێوەببات</string>
     <string name="location_access_title">بەکارهێنانی شوێن</string>

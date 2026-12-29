@@ -38,8 +38,6 @@
     <string name="date_format_year">Tahun</string>
     <string name="setup_time_zone">Zona waktu</string>
     <string name="setup_24_hour_format">Gunakan format 24 jam</string>
-    <string name="intro_restore_title">Pulihkan aplikasi dan data</string>
-    <string name="intro_restore_button">Pulihkan dari cadangan</string>
     <string name="setup_location">Layanan lokasi</string>
     <string name="location_access_title">Gunakan lokasi</string>
     <string name="location_access_summary"><b>Izinkan aplikasi yang telah meminta izin Anda</b> menggunakan informasi lokasi Anda. Ini mungkin termasuk lokasi Anda saat ini dan lokasi terakhir.</string>

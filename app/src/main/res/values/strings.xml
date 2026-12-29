@@ -50,7 +50,7 @@
 
     <!-- Date & time page -->
     <string name="setup_datetime">Date &amp; time</string>
-    <string name="date_time_summary">Set your time zone and adjust current date and time if needed</string>
+    <string name="date_time_summary">Check your time zone, date and time.</string>
     <string name="setup_current_date">Current date</string>
     <string name="setup_current_time">Current time</string>
     <string name="setup_datetime_section_date">Date</string>
@@ -63,14 +63,10 @@
     <string name="setup_time_zone">Time zone</string>
     <string name="setup_24_hour_format">Use 24-hour format</string>
 
-    <!-- Restore backup page -->
-    <string name="intro_restore_title">Restore apps and data</string>
-    <string name="intro_restore_subtitle">If you have a Seedvault backup from <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> or any other OS, you can restore it here.</string>
-    <string name="intro_restore_button">Restore from backup</string>
 
     <!-- Location page -->
     <string name="setup_location">Location services</string>
-    <string name="location_summary">Choose how your device manages its location</string>
+    <string name="location_summary">Choose how your device uses location.</string>
     <string name="location_access_title">Use location</string>
     <string name="location_agps_access_title">Enhanced location</string>
     <string name="location_access_summary">Allow apps that have asked your permission to use your location information. This may include your current location and past locations.</string>
@@ -88,23 +84,31 @@
 
     <!-- Navigation page -->
     <string name="setup_navigation">Navigation</string>
-    <string name="navigation_summary">Choose preferred navigation method</string>
+    <string name="navigation_summary">Choose how to get around your device.</string>
     <string name="gesture_navigation">Gesture navigation</string>
     <string name="navbar_navigation">3-button navigation</string>
     <string name="gesture_navigation_short">Gesture</string>
     <string name="navbar_navigation_short">3-button</string>
-    <string name="hide_gesture_hint">Hide gestural navigation hint</string>
+    <string name="hide_gesture_hint">Hide gesture bar</string>
 
     <!-- Theme page -->
     <string name="setup_theme">Theme</string>
-    <string name="theme_summary">Dark theme uses a black background to help keep battery alive longer on some screens</string>
+    <string name="theme_summary">Choose a light or dark theme. You can change it later in Settings.</string>
     <string name="dark">Dark</string>
     <string name="light">Light</string>
-    <string name="pure_black_theme">Use pure black background</string>
+    <string name="pure_black_theme">Use a pure black background</string>
     <string name="theme_preview">Theme preview</string>
 
     <!-- Finish Screen -->
     <string name="swipe_up_to_go_home">Swipe up to go home</string>
-    <string name="tap_home_to_go_home">Tap the center nav icon to go home</string>
+    <string name="tap_home_to_go_home">Tap the Home icon to get started</string>
     <string name="press_center_to_go_home">Press the center button to go home</string>
+
+    <!-- Shown only when two backup services are registered during local setup. -->
+    <string name="backup_provider_title">Backup and restore</string>
+    <string name="backup_provider_summary">Restore a local backup now or continue setup. You can return to Backup and restore in Settings at any time.</string>
+    <string name="backup_provider_local">Restore from this device</string>
+    <string name="backup_provider_google">Google Backup</string>
+    <string name="backup_provider_google_later">You can manage Google Backup in Settings after setup.</string>
+    <string name="backup_provider_failed">Couldn’t open backup settings. Try again after setup.</string>
 </resources>

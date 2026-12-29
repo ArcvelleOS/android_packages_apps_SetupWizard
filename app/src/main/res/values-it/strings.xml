@@ -42,9 +42,6 @@
     <string name="date_format_year">Anno</string>
     <string name="setup_time_zone">Fuso orario</string>
     <string name="setup_24_hour_format">Usa il formato 24 ore</string>
-    <string name="intro_restore_title">Ripristina app e dati</string>
-    <string name="intro_restore_subtitle">Se hai un backup Seedvault di <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> o di qualsiasi altro sistema operativo, puoi ripristinarlo qui.</string>
-    <string name="intro_restore_button">Ripristina dal backup</string>
     <string name="setup_location">Localizzazione</string>
     <string name="location_summary">Scegli come il tuo dispositivo gestisce la sua posizione</string>
     <string name="location_access_title">Utilizza posizione</string>

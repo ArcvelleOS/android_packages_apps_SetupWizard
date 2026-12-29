@@ -42,9 +42,6 @@
     <string name="date_format_year">An</string>
     <string name="setup_time_zone">Fus orar</string>
     <string name="setup_24_hour_format">Utilizați formatul de 24 de ore</string>
-    <string name="intro_restore_title">Restabiliți aplicațiile și datele</string>
-    <string name="intro_restore_subtitle">Dacă aveţi o copie de rezervă a Seedvault de la <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> sau orice alt OS, o puteţi restaura aici.</string>
-    <string name="intro_restore_button">Restaurează din backup</string>
     <string name="setup_location">Servicii de localizare</string>
     <string name="location_summary">Alegeți modul în care dispozitivul își gestionează locația</string>
     <string name="location_access_title">Folosiți locația</string>

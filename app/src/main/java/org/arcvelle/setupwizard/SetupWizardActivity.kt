@@ -21,6 +21,13 @@ class SetupWizardActivity : AppCompatActivity() {
         if (LOGV) {
             Log.v(TAG, "onCreate savedInstanceState=$savedInstanceState")
         }
+        val wizard = application as SetupWizardApp
+        if (!wizard.shouldSetUp()) {
+            SetupWizardUtils.disableHome(this)
+            finish()
+            return
+        }
+
         val googleSetup = SetupWizardUtils.googleWizard(this)
         if (googleSetup != null && runCatching { startActivity(googleSetup) }.isSuccess) {
             SetupWizardUtils.disableHome(this)
@@ -28,6 +35,7 @@ class SetupWizardActivity : AppCompatActivity() {
             finish()
             return
         }
+        wizard.startLocalSetup()
         SetupWizardUtils.enableComponent(this, WizardManager::class.java)
         SetupWizardUtils.enableGesturalNavigation(this)
         val scriptUri =

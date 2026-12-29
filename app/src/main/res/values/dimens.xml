@@ -22,12 +22,12 @@
     <dimen name="welcome_chip_padding_horizontal">16dp</dimen>
     <dimen name="welcome_emergency_icon_padding">8dp</dimen>
     <dimen name="welcome_emergency_icon_size">18dp</dimen>
-    <dimen name="welcome_footer_button_size">72dp</dimen>
-    <dimen name="welcome_footer_button_radius">36dp</dimen>
+    <dimen name="welcome_footer_button_size">64dp</dimen>
+    <dimen name="welcome_footer_button_radius">32dp</dimen>
     <dimen name="welcome_footer_button_spacing">12dp</dimen>
     <item name="welcome_start_button_inset_weight" format="float" type="dimen">0</item>
     <dimen name="welcome_start_button_icon_size">24dp</dimen>
-    <dimen name="welcome_start_button_icon_padding">12dp</dimen>
+    <dimen name="welcome_start_button_icon_padding">8dp</dimen>
     <dimen name="welcome_accessibility_icon_size">32dp</dimen>
 
     <dimen name="welcome_wide_logo_height">72dp</dimen>
@@ -56,10 +56,10 @@
 
     <dimen name="connected_button_height">56dp</dimen>
 
-    <dimen name="preview_margin_top">24dp</dimen>
-    <dimen name="preview_card_padding">40dp</dimen>
+    <dimen name="preview_margin_top">16dp</dimen>
+    <dimen name="preview_card_padding">24dp</dimen>
     <dimen name="preview_max_height">160dp</dimen>
-    <dimen name="control_card_margin_top">8dp</dimen>
-    <dimen name="control_card_padding_horizontal">24dp</dimen>
-    <dimen name="control_card_padding_vertical">20dp</dimen>
+    <dimen name="control_card_margin_top">12dp</dimen>
+    <dimen name="control_card_padding_horizontal">20dp</dimen>
+    <dimen name="control_card_padding_vertical">16dp</dimen>
 </resources>

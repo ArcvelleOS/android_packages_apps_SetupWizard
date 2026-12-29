@@ -67,6 +67,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/swipe_hint_text_margin_top"
+                android:gravity="center"
+                android:paddingHorizontal="24dp"
+                android:importantForAccessibility="yes"
                 android:text="@string/swipe_up_to_go_home"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textSize="@dimen/swipe_hint_text_size" />

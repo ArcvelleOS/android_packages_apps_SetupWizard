@@ -42,9 +42,6 @@
     <string name="date_format_year">År</string>
     <string name="setup_time_zone">Tidssone</string>
     <string name="setup_24_hour_format">Bruk 24-timarsformat</string>
-    <string name="intro_restore_title">Gjenopprett appar og data</string>
-    <string name="intro_restore_subtitle">Om du har ein tryggingskopi i Seedvault frå <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> eller eit anna operativsystem, kan du gjenoppretta han her.</string>
-    <string name="intro_restore_button">Gjenopprett frå tryggingskopi</string>
     <string name="setup_location">Posisjonstenester</string>
     <string name="location_summary">Vel korleis eininga styrer posisjon</string>
     <string name="location_access_title">Bruk posisjon</string>

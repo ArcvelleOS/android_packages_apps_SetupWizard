@@ -125,7 +125,7 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         }
     }
 
-    private fun isLastStep(): Boolean {
+    protected open fun isLastStep(): Boolean {
         val wizardBundle = intent.getBundleExtra(EXTRA_WIZARD_BUNDLE) ?: return false
         val scriptUri = wizardBundle.getString(EXTRA_SCRIPT_URI) ?: return false
         val actionId = wizardBundle.getString(EXTRA_ACTION_ID) ?: return false
@@ -210,7 +210,8 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         }
         require(resultCode != RESULT_CANCELED) { "Cannot call nextAction with RESULT_CANCELED" }
         setResult(resultCode, data)
-        val nextIntent = WizardManagerHelper.getNextIntent(intent, resultCode, data)
+        val nextIntent =
+            WizardManagerHelper.getNextIntent(intent, resultCode, data).setPackage(packageName)
         nextIntentResultLauncher.launch(nextIntent)
     }
 

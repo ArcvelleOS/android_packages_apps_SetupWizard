@@ -26,9 +26,6 @@
     <string name="setup_current_date">Núverandi dagsetning</string>
     <string name="setup_current_time">Núverandi tími</string>
     <string name="setup_24_hour_format">Nota 24-tíma snið</string>
-    <string name="intro_restore_title">Endurheimta forrit og gögn</string>
-    <string name="intro_restore_subtitle">Ef þú ert með Seedvault-öryggisafrit af <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> eða öðrum stýrikerfum, þá geturðu endurheimt það hér.</string>
-    <string name="intro_restore_button">Endurheimta úr öryggisafriti</string>
     <string name="setup_location">Staðsetningarþjónustur</string>
     <string name="location_summary">Veldu hvernig tækið þitt meðhöndlar staðsetningu</string>
     <string name="location_access_title">Nota staðsetningu</string>

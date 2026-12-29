@@ -42,9 +42,6 @@
     <string name="date_format_year">Năm</string>
     <string name="setup_time_zone">Múi giờ</string>
     <string name="setup_24_hour_format">Sử dụng định dạng 24 giờ</string>
-    <string name="intro_restore_title">Khôi phục Sao lưu</string>
-    <string name="intro_restore_subtitle">Nếu bạn có bản sao lưu Seedvault từ <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> hoặc bất kỳ hệ điều hành nào khác, bạn có thể khôi phục nó tại đây.</string>
-    <string name="intro_restore_button">Khôi phục từ bản sao lưu</string>
     <string name="setup_location">Dịch vụ vị trí</string>
     <string name="location_summary">Chọn cách thiết bị quản lý vị trí</string>
     <string name="location_access_title">Sử dụng vị trí</string>

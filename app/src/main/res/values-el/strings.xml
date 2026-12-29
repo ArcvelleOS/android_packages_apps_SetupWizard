@@ -42,9 +42,6 @@
     <string name="date_format_year">Έτος</string>
     <string name="setup_time_zone">Ζώνη ώρας</string>
     <string name="setup_24_hour_format">Χρήση μορφής 24ώρου</string>
-    <string name="intro_restore_title">Επαναφορά εφαρμογών και δεδομένων</string>
-    <string name="intro_restore_subtitle">Εάν έχετε ένα αντίγραφο ασφαλείας Seedvault από το <xliff:g id="name" example="ArcvelleOS">%s</xliff:g> ή οποιοδήποτε άλλο λειτουργικό σύστημα, μπορείτε να το επαναφέρετε εδώ.</string>
-    <string name="intro_restore_button">Επαναφορά από αντίγραφο ασφαλείας</string>
     <string name="setup_location">Υπηρεσίες τοποθεσίας</string>
     <string name="location_summary">Επιλέξτε πώς η συσκευή σας διαχειρίζεται την τοποθεσία της</string>
     <string name="location_access_title">Χρήση τοποθεσίας</string>

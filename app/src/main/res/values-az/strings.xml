@@ -42,9 +42,6 @@
     <string name="date_format_year">İl</string>
     <string name="setup_time_zone">Saat qurşağı</string>
     <string name="setup_24_hour_format">24 saatlıq formatı istifadə et</string>
-    <string name="intro_restore_title">Tətbiqləri və veriləri bərpa et</string>
-    <string name="intro_restore_subtitle"><xliff:g id="name" example="ArcvelleOS">%s</xliff:g> və ya başqa bir əməliyyat sistemindən Seedvault nüsxəniz varsa, onu burada bərpa edə bilərsiniz.</string>
-    <string name="intro_restore_button">Nüsxədən bərpa et</string>
     <string name="setup_location">Yerləşmə xidmətləri</string>
     <string name="location_summary">Cihazın yerləşməni necə idarə edəcəyini seçin</string>
     <string name="location_access_title">Yerləşməni istifadə et</string>

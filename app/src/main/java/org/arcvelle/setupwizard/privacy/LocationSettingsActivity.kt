@@ -32,6 +32,10 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
         setDescriptionText(getString(R.string.location_summary))
 
         locationAgpsAccess.isVisible = userManager.isMainUser
+        if (userManager.isMainUser) {
+            locationAgpsAccess.isChecked =
+                Settings.Global.getInt(contentResolver, Settings.Global.ASSISTED_GPS_ENABLED, 1) == 1
+        }
 
         itemAdapter.setOnItemSelectedListener { item ->
             if (item is SwitchItem) {
@@ -42,27 +46,28 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
 
     override fun onResume() {
         super.onResume()
-        var checked = locationManager.isLocationEnabled
-        if (userManager.isManagedProfile) {
-            checked =
-                checked and userManager.hasUserRestriction(UserManager.DISALLOW_SHARE_LOCATION)
-        }
-        locationAccess.isChecked = checked
+        locationAccess.isChecked =
+            locationManager.isLocationEnabled &&
+                !(userManager.isManagedProfile &&
+                    userManager.hasUserRestriction(UserManager.DISALLOW_SHARE_LOCATION))
     }
 
     override fun onNextPressed() {
-        locationManager.setLocationEnabledForUser(locationAccess.isChecked, Process.myUserHandle())
         if (userManager.isManagedProfile) {
             userManager.setUserRestriction(
                 UserManager.DISALLOW_SHARE_LOCATION,
                 !locationAccess.isChecked,
             )
+        } else {
+            locationManager.setLocationEnabledForUser(locationAccess.isChecked, Process.myUserHandle())
         }
-        Settings.Global.putInt(
-            contentResolver,
-            Settings.Global.ASSISTED_GPS_ENABLED,
-            if (locationAgpsAccess.isChecked) 1 else 0,
-        )
+        if (userManager.isMainUser) {
+            Settings.Global.putInt(
+                contentResolver,
+                Settings.Global.ASSISTED_GPS_ENABLED,
+                if (locationAgpsAccess.isChecked) 1 else 0,
+            )
+        }
         super.onNextPressed()
     }
 

@@ -17,6 +17,7 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import android.provider.Settings
 import org.arcvelle.setupwizard.R
 import org.arcvelle.setupwizard.base.BaseSetupWizardActivity
+import org.arcvelle.setupwizard.util.fitSetupChoices
 import org.arcvelle.setupwizard.util.updateCheckedIcons
 
 class ThemeSettingsActivity : BaseSetupWizardActivity() {
@@ -30,6 +31,7 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
         setDescriptionText(getString(R.string.theme_summary))
 
         val modeGroup = findViewById<MaterialButtonToggleGroup>(R.id.theme_mode_group)
+        modeGroup.fitSetupChoices()
         val blackTheme = findViewById<MaterialSwitch>(R.id.black_theme)
         blackThemeCard = findViewById(R.id.black_theme_card)
         roundPreviewWallpaper(findViewById(R.id.theme_preview_wallpaper))
