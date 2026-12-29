@@ -89,7 +89,7 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
                         left,
                         top,
                         left + width,
-                        top + height + radius.toInt(),
+                        top + height,
                         radius,
                     )
                 }

@@ -99,7 +99,6 @@ class FinishActivity : BaseSetupWizardActivity() {
         brandLogo.scaleX = logoStartScale
         brandLogo.scaleY = logoStartScale
 
-        brandLogo.clipToOutline = true
         applyHomeAffordance()
 
         // Ensure the main layout (not including the background view) does not get obscured by bars.

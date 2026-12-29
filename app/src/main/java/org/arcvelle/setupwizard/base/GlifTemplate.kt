@@ -14,8 +14,20 @@ import com.google.android.setupdesign.items.RecyclerItemAdapter
 import com.google.android.setupdesign.items.SwitchItem
 import com.google.android.setupdesign.template.FloatingBackButtonMixin
 import com.google.android.setupdesign.template.IconMixin
+import org.arcvelle.setupwizard.R
 
 class GlifTemplate(private val layout: GlifLayout) : SetupTemplate {
+
+    init {
+        // XML entries are already inflated. Language and device info install adapters later.
+        ((layout as? GlifRecyclerLayout)?.adapter as? RecyclerItemAdapter)?.styleGroups()
+    }
+
+    private fun RecyclerItemAdapter.styleGroups() {
+        setGroupCornerRadiusExternal(
+            layout.resources.getDimension(R.dimen.setup_design_items_group_corner_radius)
+        )
+    }
 
     override val hasFooterBar = true
 
@@ -45,6 +57,7 @@ class GlifTemplate(private val layout: GlifLayout) : SetupTemplate {
     override var itemAdapter: RecyclerItemAdapter
         get() = recyclerLayout.adapter as RecyclerItemAdapter
         set(value) {
+            value.styleGroups()
             recyclerLayout.adapter = value
         }
 

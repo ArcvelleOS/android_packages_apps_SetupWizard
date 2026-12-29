@@ -9,7 +9,7 @@
     android:viewportWidth="412"
     android:viewportHeight="412">
     <group>
-        <clip-path android:pathData="M0,28C0,12.54 12.54,0 28,0H384C399.46,0 412,12.54 412,28V412H0V28Z" />
+        <clip-path android:pathData="M0,28C0,12.54 12.54,0 28,0H384C399.46,0 412,12.54 412,28V384C412,399.46 399.46,412 384,412H28C12.54,412 0,399.46 0,384V28Z" />
         <path
             android:fillAlpha="0.8"
             android:fillColor="?attr/colorSurfaceContainerHigh"

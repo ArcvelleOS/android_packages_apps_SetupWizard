@@ -6,7 +6,6 @@ package org.arcvelle.setupwizard.backup
 
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import android.widget.Toast
 import com.google.android.setupcompat.util.ResultCodes.RESULT_ACTIVITY_NOT_FOUND
 import org.arcvelle.setupwizard.R
@@ -28,6 +27,7 @@ open class BackupProviderActivity : BaseSetupWizardActivity() {
         if (isFinishing) return
         setDescriptionText(getString(R.string.backup_provider_summary))
         requireViewById<View>(R.id.backup_local).setOnClickListener { open(false) }
+        requireViewById<View>(R.id.backup_google).setOnClickListener { open(true) }
         setNextAllowed(true)
     }
 
@@ -39,17 +39,11 @@ open class BackupProviderActivity : BaseSetupWizardActivity() {
             complete(RESULT_ACTIVITY_NOT_FOUND)
             return
         }
-        requireViewById<TextView>(R.id.backup_google).apply {
-            visibility = if (available.cloudAvailable) View.VISIBLE else View.GONE
-            if (available.cloud != null) {
-                setText(R.string.backup_provider_google)
-                setOnClickListener { open(true) }
-            } else {
-                setText(R.string.backup_provider_google_later)
-                setOnClickListener(null)
-                isClickable = false
-            }
-        }
+        val canOpenCloud = available.cloudAvailable && available.cloud != null
+        requireViewById<View>(R.id.backup_google).visibility =
+            if (canOpenCloud) View.VISIBLE else View.GONE
+        requireViewById<View>(R.id.backup_google_later).visibility =
+            if (available.cloudAvailable && !canOpenCloud) View.VISIBLE else View.GONE
     }
 
     private fun open(cloud: Boolean) {

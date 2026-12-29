@@ -69,8 +69,8 @@
     <string name="location_summary">Choose how your device uses location.</string>
     <string name="location_access_title">Use location</string>
     <string name="location_agps_access_title">Enhanced location</string>
-    <string name="location_access_summary">Allow apps that have asked your permission to use your location information. This may include your current location and past locations.</string>
-    <string name="location_agps_access_summary">When location is on, download satellite assistance data from the internet, which can greatly improve the GPS startup performance.</string>
+    <string name="location_access_summary">Apps with permission can use your current and past locations.</string>
+    <string name="location_agps_access_summary">Download satellite data over the internet to help GPS find your location faster when location is on.</string>
 
     <!-- Recovery update page -->
     <string name="update_recovery_title">Update Arcvelle Recovery</string>
@@ -104,9 +104,9 @@
     <string name="tap_home_to_go_home">Tap the Home icon to get started</string>
     <string name="press_center_to_go_home">Press the center button to go home</string>
 
-    <!-- Shown only when two backup services are registered during local setup. -->
+    <!-- Local restore is optional. Google Backup is a separate action when available. -->
     <string name="backup_provider_title">Backup and restore</string>
-    <string name="backup_provider_summary">Restore a local backup now or continue setup. You can return to Backup and restore in Settings at any time.</string>
+    <string name="backup_provider_summary">Restore a local backup now or continue setup. You can restore later in Settings.</string>
     <string name="backup_provider_local">Restore from this device</string>
     <string name="backup_provider_google">Google Backup</string>
     <string name="backup_provider_google_later">You can manage Google Backup in Settings after setup.</string>

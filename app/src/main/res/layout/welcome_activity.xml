@@ -13,29 +13,24 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/setup_welcome_glow"
         android:orientation="vertical">
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="2" />
+            android:layout_weight="1" />
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/brand_logo"
+            style="@style/SetupBrandMark"
             android:layout_width="156dp"
             android:layout_gravity="center_horizontal"
-            android:layout_height="156dp"
-            android:adjustViewBounds="true"
-            android:padding="12dp"
-            android:background="@drawable/arcvelle_brand_surface"
-            android:src="@drawable/arcvelle_logo"
-            android:scaleType="fitCenter"
-            android:importantForAccessibility="no" />
+            android:layout_height="156dp" />
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_height="32dp" />
 
         <LinearLayout
             style="@style/SudContentFrame"
@@ -54,6 +49,11 @@
                 android:breakStrategy="balanced"
                 android:hyphenationFrequency="none" />
         </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"

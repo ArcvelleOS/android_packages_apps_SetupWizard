@@ -31,13 +31,12 @@
     <dimen name="welcome_accessibility_icon_size">32dp</dimen>
 
     <dimen name="welcome_wide_logo_height">72dp</dimen>
-    <dimen name="welcome_wide_start_button_min_width">199dp</dimen>
     <dimen name="welcome_wide_row_padding_vertical">24dp</dimen>
 
     <dimen name="setup_compat_footer_button_radius">
         @dimen/sud_glif_expressive_footer_button_radius
     </dimen>
-    <dimen name="setup_design_items_group_corner_radius">20dp</dimen>
+    <dimen name="setup_design_items_group_corner_radius">24dp</dimen>
     <dimen name="setup_design_card_view_intrinsic_width">0dp</dimen>
     <dimen name="setup_design_card_view_intrinsic_height">0dp</dimen>
 
@@ -56,8 +55,8 @@
 
     <dimen name="connected_button_height">56dp</dimen>
 
-    <dimen name="preview_margin_top">16dp</dimen>
-    <dimen name="preview_card_padding">24dp</dimen>
+    <dimen name="preview_margin_top">8dp</dimen>
+    <dimen name="preview_card_padding">16dp</dimen>
     <dimen name="preview_max_height">160dp</dimen>
     <dimen name="control_card_margin_top">12dp</dimen>
     <dimen name="control_card_padding_horizontal">20dp</dimen>

@@ -18,6 +18,7 @@ import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import android.util.Log
 import android.view.View
+import android.view.WindowInsets
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import com.android.internal.app.LocaleHelper
@@ -25,6 +26,7 @@ import com.android.internal.app.LocaleStore
 import com.android.internal.telephony.TelephonyIntents
 import com.android.internal.telephony.util.LocaleUtils
 import com.google.android.setupcompat.util.SystemBarHelper
+import com.google.android.setupdesign.GlifRecyclerLayout
 import com.google.android.setupdesign.items.Item
 import com.google.android.setupdesign.items.ItemGroup
 import com.google.android.setupdesign.items.RecyclerItemAdapter
@@ -73,6 +75,19 @@ open class LocaleActivity : BaseSetupWizardActivity() {
         super.onCreate(savedInstanceState)
         SystemBarHelper.setBackButtonVisible(window, true)
 
+        // This list has no footer to keep its last row above system navigation.
+        (findViewById<View>(R.id.setup_wizard_layout) as? GlifRecyclerLayout)?.recyclerView?.apply {
+            val bottom = paddingBottom
+            clipToPadding = true
+            setOnApplyWindowInsetsListener { view, insets ->
+                val bars = WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout()
+                val safeBottom = (view.rootWindowInsets ?: insets).getInsets(bars).bottom
+                view.setPadding(
+                    view.paddingLeft, view.paddingTop, view.paddingRight, maxOf(bottom, safeBottom)
+                )
+                insets
+            }
+        }
         onBackPressedDispatcher.addCallback(this, regionsBackCallback)
 
         showLanguages()
@@ -151,9 +166,18 @@ open class LocaleActivity : BaseSetupWizardActivity() {
 
     private fun levelLocales(parent: LocaleStore.LocaleInfo?): List<LocaleStore.LocaleInfo> =
         levelLocales.getOrPut(parent?.id.orEmpty()) {
+            val current = Locale.getDefault()
             LocaleStore.getLevelLocales(this, emptySet(), parent, /* translatedOnly= */ true)
                 .filterNot { LocaleList.isPseudoLocale(it.locale) }
-                .sortedWith(LocaleHelper.LocaleInfoComparator(Locale.getDefault(), parent != null))
+                // SIM suggestions can include several numbering systems under the same name.
+                // Keep the active one if possible. Scripts and regions remain distinct.
+                .groupBy { it.locale.stripExtensions() }
+                .map { (base, entries) ->
+                    entries.firstOrNull { it.locale == current }
+                        ?: entries.firstOrNull { it.locale == base }
+                        ?: entries.first()
+                }
+                .sortedWith(LocaleHelper.LocaleInfoComparator(current, parent != null))
         }
 
     private fun show(

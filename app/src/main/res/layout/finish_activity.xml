@@ -29,19 +29,14 @@
             android:layout_weight="1"
             android:padding="24dp">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/brand_logo"
+                style="@style/SetupBrandMark"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxWidth="176dp"
                 android:maxHeight="176dp"
-                android:adjustViewBounds="true"
-                android:layout_gravity="center"
-                android:background="@drawable/arcvelle_brand_surface"
-                android:importantForAccessibility="no"
-                android:padding="14dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/arcvelle_logo" />
+                android:layout_gravity="center" />
         </FrameLayout>
 
         <LinearLayout

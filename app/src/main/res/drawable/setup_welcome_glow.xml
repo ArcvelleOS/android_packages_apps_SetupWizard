@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="radial"
+        android:centerX="0.5"
+        android:centerY="0.39"
+        android:gradientRadius="62%p"
+        android:startColor="?attr/colorSecondaryContainer"
+        android:endColor="@android:color/transparent" />
+</shape>

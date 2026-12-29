@@ -59,7 +59,6 @@ class WelcomeActivity : SubBaseActivity() {
             startSubactivity(Intent(ACTION_ACCESSIBILITY_SETTINGS))
         }
 
-        findViewById<View>(R.id.brand_logo)?.clipToOutline = true
         val welcomeTitle: TextView = findViewById(R.id.welcome_title)
         welcomeTitle.text =
             if (SetupWizardUtils.isManagedProfile(this)) {

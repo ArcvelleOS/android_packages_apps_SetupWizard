@@ -14,6 +14,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/setup_welcome_glow"
         android:orientation="vertical">
 
         <Space
@@ -34,20 +35,15 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
+                android:layout_gravity="center_vertical"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <ImageView
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/brand_logo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/welcome_wide_logo_height"
-                    android:adjustViewBounds="true"
-                    android:padding="12dp"
-                    android:background="@drawable/arcvelle_brand_surface"
-                    android:src="@drawable/arcvelle_logo"
-                    android:scaleType="fitCenter"
-                    android:importantForAccessibility="no" />
+                    style="@style/SetupBrandMark"
+                    android:layout_width="@dimen/welcome_wide_logo_height"
+                    android:layout_height="@dimen/welcome_wide_logo_height" />
 
                 <TextView
                     android:id="@+id/welcome_title"
@@ -78,12 +74,13 @@
                 android:id="@+id/start"
                 android:fontFamily="sans-serif-medium"
                 style="?attr/materialButtonStyle"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="0.68"
                 android:layout_gravity="bottom"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:minWidth="@dimen/welcome_wide_start_button_min_width"
+                android:minWidth="0dp"
                 android:minHeight="@dimen/welcome_footer_button_size"
                 android:text="@string/start"
                 android:singleLine="false"

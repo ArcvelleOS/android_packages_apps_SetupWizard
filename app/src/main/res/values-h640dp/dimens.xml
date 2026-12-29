@@ -4,5 +4,5 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <dimen name="preview_max_height">9999dp</dimen>
+    <dimen name="preview_max_height">248dp</dimen>
 </resources>
