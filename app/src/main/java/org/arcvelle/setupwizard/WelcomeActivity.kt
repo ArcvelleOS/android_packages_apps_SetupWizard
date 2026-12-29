@@ -134,6 +134,23 @@ class WelcomeActivity : SubBaseActivity() {
                     edgeMargin
                 }
         }
+
+        // The template overlays the end actions and the emergency button in the same frame.
+        val emergency = glifLayout.findManagedViewById<MaterialButton>(SudR.id.sud_floating_back_button)
+            ?: return
+        val gap = resources.getDimensionPixelSize(R.dimen.welcome_top_button_spacing)
+        emergency.setSingleLine(false)
+        emergency.ellipsize = null
+        row.addOnLayoutChangeListener { actions, _, _, _, _, _, _, _, _ ->
+            val frame = actions.parent as? ViewGroup ?: return@addOnLayoutChangeListener
+            val space = if (frame.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+                frame.width - frame.paddingRight - actions.right
+            } else {
+                actions.left - frame.paddingLeft
+            }
+            val limit = (space - edgeMargin - gap).coerceAtLeast(emergency.minimumHeight)
+            if (emergency.maxWidth != limit) emergency.maxWidth = limit
+        }
     }
 
     private fun backButtonMarginStart(): Int {
