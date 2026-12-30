@@ -12,15 +12,15 @@ import org.arcvelle.setupwizard.R
 import org.arcvelle.setupwizard.SetupWizardApp
 import org.arcvelle.setupwizard.base.BaseSetupWizardActivity
 
-open class BackupProviderActivity : BaseSetupWizardActivity() {
+class BackupProviderActivity : BaseSetupWizardActivity() {
     override val layoutResId = R.layout.backup_provider
     override val titleResId = R.string.backup_provider_title
     override val iconResId = R.drawable.ic_restore
     private var launching = false
 
-    internal open fun readChoice(app: SetupWizardApp) = BackupDefaults.choice(app)
+    private fun readChoice(app: SetupWizardApp) = BackupDefaults.choice(app)
 
-    protected open fun complete(result: Int) = finishAction(result)
+    private fun complete(result: Int) = finishAction(result)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -3,20 +3,17 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-android_app {
-    name: "ArcvelleSetupWizard",
+java_defaults {
+    name: "ArcvelleSetupWizard-defaults",
 
     srcs: ["src/main/java/**/*.kt"],
     resource_dirs: ["src/main/res"],
-    manifest: "src/main/AndroidManifest.xml",
 
     certificate: "platform",
     privileged: true,
     privapp_allowlist: "org.arcvelle.setupwizard.xml",
     system_ext_specific: true,
     platform_apis: true,
-
-    overrides: ["Provision"],
 
     optimize: {
         proguard_flags_files: ["proguard.flags"],
@@ -34,4 +31,18 @@ android_app {
     ],
 
     libs: ["telephony-common"],
+}
+
+android_app {
+    name: "ArcvelleSetupWizard",
+    defaults: ["ArcvelleSetupWizard-defaults"],
+    manifest: "src/main/AndroidManifest.xml",
+    overrides: ["Provision"],
+}
+
+// For builds with Google apps: only our pages inside Google's wizard.
+android_app {
+    name: "ArcvelleSetupWizardGms",
+    defaults: ["ArcvelleSetupWizard-defaults"],
+    manifest: "src/main/AndroidManifest-gms.xml",
 }

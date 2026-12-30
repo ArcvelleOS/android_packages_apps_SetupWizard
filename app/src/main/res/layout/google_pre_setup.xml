@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: ArcvelleOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Shown before the phone is unlocked and before theft protection is checked, so it must not
+     offer any way to other screens. -->
+<com.google.android.setupdesign.GlifLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/setup_wizard_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/setup_welcome_glow"
+        android:orientation="vertical">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/brand_logo"
+            style="@style/SetupBrandMark"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:layout_gravity="center_horizontal" />
+
+        <TextView
+            android:id="@+id/welcome_title"
+            style="@style/WelcomeTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:breakStrategy="balanced"
+            android:hyphenationFrequency="none"
+            android:paddingHorizontal="24dp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/start"
+            style="?attr/materialButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="?attr/sudMarginStart"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="?attr/sudMarginEnd"
+            android:layout_marginBottom="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="@dimen/welcome_footer_button_size"
+            android:text="@string/start"
+            android:textAllCaps="false"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            app:cornerRadius="@dimen/welcome_footer_button_radius" />
+    </LinearLayout>
+</com.google.android.setupdesign.GlifLayout>

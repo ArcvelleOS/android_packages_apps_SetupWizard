@@ -35,6 +35,7 @@ import org.arcvelle.setupwizard.EXTRA_WIZARD_BUNDLE
 import org.arcvelle.setupwizard.LOGV
 import org.arcvelle.setupwizard.R
 import org.arcvelle.setupwizard.util.SetupWizardUtils
+import org.arcvelle.setupwizard.google.GooglePostSetupActivity
 import org.arcvelle.setupwizard.wizardmanager.WizardManager
 
 abstract class BaseSetupWizardActivity : AppCompatActivity() {
@@ -125,7 +126,12 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         }
     }
 
+    /** Opened by [GooglePostSetupActivity], which decides what comes next. */
+    private val isHosted: Boolean
+        get() = intent.getBooleanExtra(EXTRA_HOSTED, false)
+
     protected open fun isLastStep(): Boolean {
+        if (isHosted) return false
         val wizardBundle = intent.getBundleExtra(EXTRA_WIZARD_BUNDLE) ?: return false
         val scriptUri = wizardBundle.getString(EXTRA_SCRIPT_URI) ?: return false
         val actionId = wizardBundle.getString(EXTRA_ACTION_ID) ?: return false
@@ -210,6 +216,10 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
         }
         require(resultCode != RESULT_CANCELED) { "Cannot call nextAction with RESULT_CANCELED" }
         setResult(resultCode, data)
+        if (isHosted) {
+            finish()
+            return
+        }
         val nextIntent =
             WizardManagerHelper.getNextIntent(intent, resultCode, data).setPackage(packageName)
         nextIntentResultLauncher.launch(nextIntent)
@@ -325,6 +335,7 @@ abstract class BaseSetupWizardActivity : AppCompatActivity() {
 
         /** The wizard action of the reveal screen, which ends the wizard. */
         private const val ACTION_SETUP_COMPLETE = "org.arcvelle.setupwizard.ARCVELLE_SETUP_COMPLETE"
+        const val EXTRA_HOSTED = "org.arcvelle.setupwizard.HOSTED"
         const val DEFAULT_TRANSITION = TransitionHelper.TRANSITION_FADE_THROUGH
     }
 }

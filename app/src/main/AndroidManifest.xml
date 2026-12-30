@@ -284,11 +284,26 @@
             </intent-filter>
         </activity>
 
-        <!-- The system wizard can request this single step before it exits. -->
+        <!-- The two steps that Google's wizard leaves to the system. Both check who called. -->
         <activity
-            android:name=".backup.GoogleBackupProviderActivity"
+            android:name=".google.GooglePreSetupActivity"
             android:label="@string/activity_label_empty"
             android:configChanges="mcc|mnc"
+            android:directBootAware="true"
+            android:immersive="true"
+            android:permission="android.permission.NETWORK_SETUP_WIZARD"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="com.android.setupwizard.OEM_PRE_SETUP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".google.GooglePostSetupActivity"
+            android:label="@string/activity_label_empty"
+            android:theme="@style/TranslucentHost"
             android:immersive="true"
             android:permission="android.permission.NETWORK_SETUP_WIZARD"
             android:exported="true"
