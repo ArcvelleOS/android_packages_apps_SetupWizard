@@ -21,7 +21,7 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <com.google.android.material.imageview.ShapeableImageView
+        <ImageView
             android:id="@+id/brand_logo"
             style="@style/SetupBrandMark"
             android:layout_width="156dp"

@@ -29,7 +29,7 @@
             android:layout_weight="1"
             android:padding="24dp">
 
-            <com.google.android.material.imageview.ShapeableImageView
+            <ImageView
                 android:id="@+id/brand_logo"
                 style="@style/SetupBrandMark"
                 android:layout_width="wrap_content"

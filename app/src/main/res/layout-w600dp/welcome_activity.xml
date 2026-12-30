@@ -39,7 +39,7 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <com.google.android.material.imageview.ShapeableImageView
+                <ImageView
                     android:id="@+id/brand_logo"
                     style="@style/SetupBrandMark"
                     android:layout_width="@dimen/welcome_wide_logo_height"

@@ -13,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.view.ViewTreeObserver
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.updateLayoutParams
@@ -54,6 +55,9 @@ class WelcomeActivity : SubBaseActivity() {
             fitBrandLogoToViewport()
         }
 
+        if (savedInstanceState == null) {
+            findViewById<ImageView>(R.id.brand_logo)?.let(SetupWizardUtils::openBrandMark)
+        }
         findViewById<View>(R.id.start).setOnClickListener { onNextPressed() }
         findViewById<View>(R.id.launch_accessibility).setOnClickListener {
             startSubactivity(Intent(ACTION_ACCESSIBILITY_SETTINGS))

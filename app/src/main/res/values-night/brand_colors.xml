@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: ArcvelleOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="brand_mark_arcs">@android:color/system_accent1_200</color>
+    <color name="brand_mark_point">@android:color/system_accent3_200</color>
+</resources>

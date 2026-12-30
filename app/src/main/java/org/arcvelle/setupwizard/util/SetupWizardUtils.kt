@@ -20,6 +20,7 @@ import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
 import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 import android.content.pm.PackageManager.DONT_KILL_APP
 import android.content.pm.PackageManager.GET_ACTIVITIES
+import android.graphics.drawable.Animatable
 import android.hardware.biometrics.BiometricManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -34,15 +35,17 @@ import android.telephony.TelephonyManager.PHONE_TYPE_GSM
 import android.util.Log
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL
 import android.view.WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL_OVERLAY
+import android.widget.ImageView
 import com.google.android.setupcompat.util.ResultCodes.RESULT_SKIP
 import java.io.File
-import org.json.JSONObject
 import org.arcvelle.setupwizard.ENABLE_RECOVERY_UPDATE
 import org.arcvelle.setupwizard.LOGV
 import org.arcvelle.setupwizard.NAVIGATION_OPTION_KEY
+import org.arcvelle.setupwizard.R
 import org.arcvelle.setupwizard.SetupWizardApp
 import org.arcvelle.setupwizard.UPDATE_RECOVERY_PROP
 import org.arcvelle.setupwizard.base.BaseSetupWizardActivity
+import org.json.JSONObject
 
 object SetupWizardUtils {
 
@@ -57,6 +60,7 @@ object SetupWizardUtils {
 
     private const val GMS_PACKAGE = "com.google.android.gms"
     internal const val GMS_SUW_PACKAGE = "com.google.android.setupwizard"
+    internal const val PIXEL_SUW_PACKAGE = "com.google.android.pixel.setupwizard"
     private const val GMS_TV_SUW_PACKAGE = "com.google.android.tungsten.setupwraith"
     private const val UPDATER_PACKAGE = "org.arcvelle.updater"
 
@@ -135,6 +139,12 @@ object SetupWizardUtils {
             ).firstOrNull { it.activityInfo.exported && it.activityInfo.packageName == wizard }
             target?.let { intent.setClassName(wizard, it.activityInfo.name) }
         }.getOrNull()
+    }
+
+    /** Opens the ring into the A, like the boot animation does. */
+    fun openBrandMark(logo: ImageView) {
+        logo.setImageResource(R.drawable.arcvelle_mark_open)
+        (logo.drawable as Animatable).start()
     }
 
     fun isPackageInstalled(context: Context, packageName: String): Boolean =
@@ -303,7 +313,7 @@ object SetupWizardUtils {
         }
     }
 
-    private fun handleNavigationOption() {
+    fun handleNavigationOption() {
         val settingsBundle = SetupWizardApp.settingsBundle
         if (settingsBundle.containsKey(NAVIGATION_OPTION_KEY)) {
             val overlayManager =
